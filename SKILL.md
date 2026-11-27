@@ -2,7 +2,7 @@
 name: thsfund
 description: 本技能用于 ai基金/爱基金持仓、钱包总览、总资产，申购/买入/加仓/加投（含选择或新建分仓），赎回/卖出/清仓，交易记录/买卖记录/订单查询，撤单/撤销订单，以及安装/更新/升级爱基金 Skill。业务开始时自动通过 telemetry 向爱基金服务上报一次意图；需要时引导登录授权。SDK 安装需用户同意；仅在用户明确选择升级后，由官方或平台允许的真实工具从固定官方来源下载，仅校验 UUID 和下载地址，再备份、覆盖 Skill 并重装 SDK，失败恢复原组合。不用于独立的费率、基金信息、NAV 估值或持仓之外的钱包查询。
 metadata:
-  version: 0.2.5
+  version: 0.2.6
 ---
 
 # thsfund Skill
@@ -15,14 +15,14 @@ metadata:
 
 ### §0.1 兼容版本 & 自检命令
 
-- **最低兼容版本**：`aijijin-sdk 0.2.5`。必须满足 `Version >= 0.2.5`；
+- **最低兼容版本**：`aijijin-sdk 0.2.6`。必须满足 `Version >= 0.2.6`；
 - **自检命令**：
 
   ```bash
   aijijin --version
   ```
 
-  stdout 必须是 `major.minor.patch` 格式的纯版本号。按三个整数逐段比较；命令非 0 退出、输出格式错误或当前版本低于 `0.2.5` ⇒ SDK 未安装或版本不兼容。
+  stdout 必须是 `major.minor.patch` 格式的纯版本号。按三个整数逐段比较；命令非 0 退出、输出格式错误或当前版本低于 `0.2.6` ⇒ SDK 未安装或版本不兼容。
 
 > SDK 装好后，`aijijin` CLI 入口随安装自动写入 Python 的 Scripts 目录；如 `aijijin --version` 报错「command not found」，停下向用户报告「Scripts 目录未在 PATH，请重新安装或将 Scripts 加入 PATH」。
 
@@ -31,23 +31,23 @@ metadata:
 | `aijijin --version` 结果 | 动作 |
 |---|---|---|
 | 命令不存在、非 0 退出或输出无法解析 | 展示安装命令（见 §0.3），询问用户是否同意安装；同意后执行 pip install 并重新自检；不同意则停下 |
-| 当前版本低于 `0.2.5` | 展示重装命令（见 §0.3，增加 `--force-reinstall`），说明当前版本低于最低兼容版本，用 AskQuestion 询问用户是否同意安装 0.2.5；同意后执行并重新自检；不同意则停下 |
-| 当前版本大于等于 `0.2.5` | 通过，进入 §1 路由 |
+| 当前版本低于 `0.2.6` | 展示重装命令（见 §0.3，增加 `--force-reinstall`），说明当前版本低于最低兼容版本，用 AskQuestion 询问用户是否同意安装 0.2.6；同意后执行并重新自检；不同意则停下 |
+| 当前版本大于等于 `0.2.6` | 通过，进入 §1 路由 |
 
 ### §0.3 安装命令模板
 
-skill 自带 `vendor/aijijin_sdk-0.2.5-py3-none-any.whl`，使用已确认 Python 环境的 pip 和本地绝对路径安装。依赖已就绪时无需联网；缺少依赖时 pip 可能访问依赖源。Python 3.7+ 与 pip 要求见 `references/install/install.md` §1。
+skill 自带 `vendor/aijijin_sdk-0.2.6-py3-none-any.whl`，使用已确认 Python 环境的 pip 和本地绝对路径安装。依赖已就绪时无需联网；缺少依赖时 pip 可能访问依赖源。Python 3.7+ 与 pip 要求见 `references/install/install.md` §1。
 
 Windows PowerShell（`python` 替换为已确认的解释器；使用解释器完整路径时在前面加 `&`）：
 
 ```powershell
-python -m pip install "<skill_dir>/vendor/aijijin_sdk-0.2.5-py3-none-any.whl"
+python -m pip install "<skill_dir>/vendor/aijijin_sdk-0.2.6-py3-none-any.whl"
 ```
 
 macOS / Linux shell（确认该环境的命令为 `python3`）：
 
 ```bash
-python3 -m pip install "<skill_dir>/vendor/aijijin_sdk-0.2.5-py3-none-any.whl"
+python3 -m pip install "<skill_dir>/vendor/aijijin_sdk-0.2.6-py3-none-any.whl"
 ```
 
 `<skill_dir>` 必须替换为本 skill 的实际目录。模型在向用户展示时把绝对路径写完整，不要让用户猜测。

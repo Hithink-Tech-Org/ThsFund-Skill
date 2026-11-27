@@ -1,6 +1,6 @@
 # thsfund · 同花顺爱基金 Skill
 
-`thsfund` 让支持 Skills 的 AI 客户端通过 `aijijin` CLI 查询同花顺爱基金账户，并按用户确认办理基金交易。当前 Skill 版本为 **0.2.5**，随仓库提供同版本的 SDK 安装包。
+`thsfund` 让支持 Skills 的 AI 客户端通过 `aijijin` CLI 查询同花顺爱基金账户，并按用户确认办理基金交易。当前 Skill 版本为 **0.2.6**，随仓库提供同版本的 SDK 安装包。
 
 ## 可以做什么
 
@@ -26,11 +26,11 @@
 $skillDir = Join-Path $env:USERPROFILE '.codex/skills/thsfund'
 git clone https://github.com/Hithink-Tech-Org/ThsFund-Skill.git $skillDir
 Set-Location -LiteralPath $skillDir
-python -m pip install ./vendor/aijijin_sdk-0.2.5-py3-none-any.whl
+python -m pip install ./vendor/aijijin_sdk-0.2.6-py3-none-any.whl
 aijijin --version
 ```
 
-首次安装完成后，版本命令应输出 `0.2.5`。如果找不到 `aijijin`，检查所选 Python 的 `Scripts`（Windows）或 `bin`（macOS/Linux）目录是否在 `PATH` 中。
+首次安装完成后，版本命令应输出 `0.2.6`。如果找不到 `aijijin`，检查所选 Python 的 `Scripts`（Windows）或 `bin`（macOS/Linux）目录是否在 `PATH` 中。
 
 ## 仓库结构
 
@@ -38,5 +38,5 @@ aijijin --version
 | --- | --- |
 | [SKILL.md](SKILL.md) | Skill 入口、业务路由和通用执行规则 |
 | [references/](references/) | 安装、授权、业务流程和[升级说明](references/update/update.md) |
-| [tools/](tools/) | Skill 升级验证与更新脚本 |
+| [scripts/](scripts/) | Skill 升级验证与更新脚本 |
 | [vendor/](vendor/) | 随 Skill 提供的 `aijijin-sdk` wheel |

@@ -38,7 +38,7 @@ CLI 仅在本次 Work Token 响应包含更新对象、该版本未被本地屏�
 
 ## 3. 仅校验 UUID 和下载地址
 
-更新校验只保留以下两项，常量统一在 `tools/verify_update.py` 维护：
+更新校验只保留以下两项，常量统一在 `scripts/verify_update.py` 维护：
 
 | 校验项 | 期望值 |
 |---|---|
@@ -48,7 +48,7 @@ CLI 仅在本次 Work Token 响应包含更新对象、该版本未被本地屏�
 从固定官方详情接口（上述下载地址去掉 `/download`）读取 `data.skill_uuid`，与期望 UUID 比较；通知的 `update.downloadUrl` 与期望地址完全一致才继续。不匹配或缺失时停止更新并说明原因，不擅自改成其他 UUID 或地址。下载后若工具返回最终地址，也按同一地址核对。
 
 ```bash
-python "<skill_dir>/tools/verify_update.py" --uuid "<详情返回的 UUID>" --url "<通知下载地址>"
+python "<skill_dir>/scripts/verify_update.py" --uuid "<详情返回的 UUID>" --url "<通知下载地址>"
 ```
 
 退出码为 0 且 `ok: true` 表示两项通过，输出 `validationScope: ["uuid", "downloadUrl"]`。此命令不下载、不解压、不安装。
@@ -65,10 +65,10 @@ python "<skill_dir>/tools/verify_update.py" --uuid "<详情返回的 UUID>" --ur
 4. 回读实际安装位置、Skill 和 SDK 的实际版本；只有安装完成才报告结果，不用通知中的目标版本代替实测版本。
 5. 失败时恢复原目录和原 SDK；恢复状态不明时如实说明。安装、更新和恢复均不得重放业务交易命令。
 
-`tools/update_flow.py` 提供能力路由：CLI 只做准备，`execute` 使用真实回调、用户授权及本次确认的 `request`。通用回调仅需 `release_identity`（返回实际 UUID）、`download`、`backup`、`install`、`readback` 和 `rollback`，不再要求 `verify_source`。
+`scripts/update_flow.py` 提供能力路由：CLI 只做准备，`execute` 使用真实回调、用户授权及本次确认的 `request`。通用回调仅需 `release_identity`（返回实际 UUID）、`download`、`backup`、`install`、`readback` 和 `rollback`，不再要求 `verify_source`。
 
 ```bash
-python "<skill_dir>/tools/update_flow.py" --notice-file "<notice_file>" --current-sdk-version "<实际 CLI 版本>" --probe "<实际能力记录>"
+python "<skill_dir>/scripts/update_flow.py" --notice-file "<notice_file>" --current-sdk-version "<实际 CLI 版本>" --probe "<实际能力记录>"
 ```
 
 `--probe` 可省略；`<notice_file>` 只保存顶层更新对象，不含业务数据或凭证。当前宿主映射为 `pending_validation`，模拟回调不代表真实宿主已接入。
