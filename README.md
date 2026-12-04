@@ -1,17 +1,27 @@
-# 同花顺爱基金 Skill (`thsfund`)
+<h1 align="center">同花顺爱基金 Skill (<code>thsfund</code>)</h1>
 
-![Version](https://img.shields.io/badge/version-0.3.0-red?style=flat-square)
-![Python](https://img.shields.io/badge/python-3.7%2B-blue?style=flat-square)
-![Clients](https://img.shields.io/badge/clients-Claude%20Code%20%7C%20Cursor%20%7C%20Codex-2ea44f?style=flat-square)
+<p align="center">
+  <strong>别只让 AI 帮你分析基金了，现在可以直接让它查持仓、下单、跑定投。</strong>
+</p>
 
-**别只让 AI 帮你分析基金了，现在可以直接让它查持仓、下单、跑定投。**
+<p align="center">
+  <a href="SKILL.md"><img src="https://img.shields.io/badge/Skill-v0.3.0-d92b32" alt="Skill v0.3.0"></a>
+  <a href="references/install/install.md"><img src="https://img.shields.io/badge/Python-3.7%2B-3776ab" alt="Python 3.7+"></a>
+  <a href="https://github.com/Hithink-Tech-Org/Financial-API"><img src="https://img.shields.io/badge/%E9%87%91%E8%9E%8D%E6%95%B0%E6%8D%AE-Financial--API-0f766e" alt="金融数据 Financial-API"></a>
+</p>
+
+<p align="center">
+  <a href="#用起来什么体验">体验</a> ·
+  <a href="#直接说人话就能用">对话示例</a> ·
+  <a href="#怎么装">怎么装</a> ·
+  <a href="#安全边界">安全边界</a> ·
+  <a href="#目录结构">目录结构</a>
+</p>
 
 `thsfund` 是同花顺爱基金官方交易 Skill（仓库自带 Python SDK）。装进支持 Skills 的 AI 工具后，查持仓、买卖基金、撤单都能直接打字搞定，不用来回切 App。
 
 > [!TIP]
 > 行情、净值、财务等金融数据可以从 [Financial-API](https://github.com/Hithink-Tech-Org/Financial-API)（`hithink-finance`）获取。两个搭着用，从看数据到下单全在 AI 里完成。
-
----
 
 ## 用起来什么体验
 
