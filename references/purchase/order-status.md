@@ -6,7 +6,6 @@ name: purchase/order-status
 
 > 公共约定见 SKILL.md §2。申购流程见 `./purchase.md`，赎回流程见 `../redeem/redeem.md` Step 9；两者共用本文件的详情状态规则。
 
-> **前置自检**：执行任何 `aijijin` 命令前，先按 SKILL.md §0 完成 SDK 自检。
 
 订单状态必须组合使用 `/order/v2/ai/detail` 返回的 `data.confirmFlag` 和 `data.checkFlag` 判断。接口层 `status_code` 只表示详情接口调用成功，不得作为订单成功或失败的判断依据。
 

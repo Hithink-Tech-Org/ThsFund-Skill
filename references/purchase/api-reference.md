@@ -6,8 +6,6 @@ name: purchase/api-reference
 
 > 公共约定（CLI 信封 / 退出码 / Work Token 管理 / JSON 合并 / `--dry-run`）见 SKILL.md §2。业务流程以 `./purchase.md` 为准。
 
-> **前置自检**：执行任何 `aijijin` 命令前，先按 SKILL.md §0 完成 SDK 自检。
-
 本文件集中维护申购动作（`aijijin fund ...`）的 CLI 命令、参数、响应字段与重试规则。所有接口调用均通过 `aijijin` CLI 完成，禁止直接使用 `curl` 或手动注入 `Authorization` 头。
 
 ## 调用约定
@@ -172,7 +170,7 @@ aijijin trade-account create \
 
 | 字段 | 说明 |
 |---|---|
-| `data.tradeInitTreaty` | 本轮需展示并确认的基金协议列表 |
+| `data.tradeInitTreaty` | 本轮需确认的基金协议列表；默认展示，自动路径按有效 Profile 决定是否跳过展示交互 |
 | `data.tradeInitTreaty[].title` | 协议名称 |
 | `data.tradeInitTreaty[].jumpAction` | 协议跳转链接（按解析规则提取 `url=` 后 URL 或直接使用 `http(s)://...`） |
 
@@ -182,7 +180,7 @@ aijijin trade-account create \
 
 ### `aijijin fund trade-record`
 
-记录用户已阅读的协议。必须在用户回复 `已阅读` 之后、下单之前调用。
+记录本轮协议确认。默认路径必须在用户回复 `已阅读` 后、下单前调用；自动路径只有在 SKILL.md §1.2 的有效 Profile 明确授权跳过本轮协议交互时，才可在省略该交互后调用。所有路径都必须使用当前交易的实际协议数据，并在下单前取得本轮成功响应中的 `agreementRecordId`。
 
 无命名选项。通过 `--json-file`、`--stdin` 或 `--json` 之一提供完整请求体：
 
@@ -197,7 +195,7 @@ aijijin trade-account create \
 
 | 字段 | 必填 | 类型 | 说明 |
 |---|---|---|---|
-| `agreements` | 是 | 数组，至少 1 项 | 已阅读协议列表 |
+| `agreements` | 是 | 数组，至少 1 项 | 本轮已确认或由有效 Profile 授权自动确认的协议列表 |
 | `agreements[].title` | 是 | 字符串 | 协议标题 |
 | `agreements[].agreementUrl` | 是 | URL（http/https） | 协议 URL，必须是 HTTP(S) URL |
 | `sourceType` | 是 | 枚举 `BUY` / `REDEEM` | `BUY` = 申购流程；`REDEEM` = 钱包赎回流程（对应 `references/redeem/redeem.md` Step 7 固定协议 sell.html）；协议文件名不决定枚举值 |

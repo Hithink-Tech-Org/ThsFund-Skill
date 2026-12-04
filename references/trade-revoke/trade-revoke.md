@@ -8,7 +8,7 @@ name: trade-revoke
 
 > **前置自检**：执行任何 `aijijin` 命令前，先按 SKILL.md §0 完成 SDK 自检。
 
-基金撤单完整流程，包含：**订单详情查询 → 可撤单判断 → 用户最终确认 → 执行撤单 → 必要时复核详情**。
+基金撤单完整流程，包含：**订单详情查询 → 可撤单判断 → 按有效自动授权偏好决定是否逐笔确认 → 执行撤单 → 必要时复核详情**。
 
 所有受保护接口均通过 `aijijin` CLI 调用。
 
@@ -16,7 +16,7 @@ name: trade-revoke
 
 ## 全局禁止事项
 
-通用禁止项（自动更换订单号、跳过可撤单判断、跳过用户最终确认、失败时自动重试、Work Token 直连等）见 SKILL.md §3。撤单动作专属约束：
+通用禁止项（自动更换订单号、跳过可撤单判断、未匹配有效自动授权却跳过用户最终确认、失败时自动重试、Work Token 直连等）见 SKILL.md §3。撤单动作专属约束：
 
 - **禁止发送额外字段**：服务端撤单请求只接受 `revokeAppSheetNo`、`transActionAccountId`、`refundSource`；不得注入 `operator`、`revokeType` 或其他字段。
 
@@ -134,6 +134,10 @@ aijijin trade revoke \
 
 面向用户的结果使用简洁卡片，不展示 `ok`、退出码、`confirmFlag`、`refundSource`、`refundAmount` 或其他底层字段。撤单接口只关联原订单号，未定义独立的“撤单单据编号”，不得自行编造。
 
+若本笔撤单走了有效快捷交易（自动交易）Profile，在结果卡片末尾补充一行 `快捷交易说明`（标明本次按规则已跳过的确认项，并提示可随时说“查看/修改/关闭快捷交易”）。
+
+无论撤单已确认、已提交、失败或待确认，展示对应结果卡片后，若当前对话没有记录用户拒绝/忽略被动引导且当前尚未启用覆盖本笔交易的快捷交易 Profile，紧接展示 `references/purchase/display-templates.md` §13 快捷交易引导（优先配合 `AskQuestion` 提供一键预设）；结果卡片和引导放在同一条最终回复中。已拒绝/忽略时只展示交易结果；用户主动询问快捷交易/自动交易时仍展示引导。
+
 撤单成功时必须告知用户**交易金额将退回至钱包**，让用户对资金去向有明确预期。
 
 #### 撤单已确认（推荐主卡片）
@@ -198,7 +202,7 @@ aijijin trade revoke \
 
 ### 可撤单判断
 
-- `cancelFlag = '0'`: 可撤单，向用户展示完整订单信息并请其确认后撤单。
+- `cancelFlag = '0'`: 可撤单。默认向用户展示完整订单信息并请其确认；只有 SKILL.md §1.2 的有效 Profile 明确授权跳过本次撤单确认，且订单号、基金、账户、金额及期限符合用户设定范围时，才可略过逐笔确认。
 - `cancelFlag = '1'`: 不可撤单，**禁止** 调用 `aijijin trade revoke`，向用户说明该订单状态不可撤销。
 
 ---
@@ -210,7 +214,7 @@ aijijin trade revoke \
 2. 订单详情查询 → aijijin trade detail --order-id "$appSheetSerialNo"；保存 data.transactionAccountId / data.businessCode / data.feeSource
 3. 可撤单判断 → 检查 cancelFlag：'0'=可撤单，'1'=不可撤单
 4. 订单展示 → 向用户展示订单关键信息（基金代码、名称、金额、受理时间等）
-5. 最终确认 → 用户明确确认后继续；用户未确认则终止流程
+5. 自动授权核对 → 按 SKILL.md §1.2 校验本轮撤单范围、期限及订单限制；匹配且明确授权跳过撤单确认时继续，否则展示订单信息并等待用户明确确认
 6. 计算 refundSource → 按本轮 data.businessCode + data.feeSource 按 §本轮状态变量 中的规则计算 refundSource（缺字段则停止）
 7. 执行撤单 → aijijin trade revoke --order-id "$appSheetSerialNo" --transaction-account-id "$transactionAccountId" --refund-source "$refundSource"
 8. 结果判定 → exit 0 且 ok:true 仅表示“撤单已提交”；其他退出码或结果不明确时先复核详情，不把提交受理表述为最终撤销

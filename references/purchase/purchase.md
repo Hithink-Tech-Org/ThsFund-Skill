@@ -16,8 +16,8 @@ name: purchase
 
 - 不得自行简化流程。
 - 不得复用历史接口数据。
-- 不得跳过任何用户确认节点。
-- 不得把用户的购买意图当作风险确认、协议确认或支付方式选择。
+- 用户确认/选择节点仅可由 SKILL.md §1.2 的有效 Profile 按本轮交易范围逐项覆盖；未覆盖时执行默认交互。
+- 不得把单笔购买意图当作风险确认、协议授权或支付方式选择；自动授权只能来自已校验的 Profile。
 - 不得在未完成前置步骤时调用后续交易接口。
 
 申购链路的 API 字段、展示模板、订单状态判定按需读取 `references/purchase/` 子目录下的文档：
@@ -36,12 +36,12 @@ name: purchase
 |---|---|
 | 禁止自动更换基金代码 | 真实交易必须锁定用户指定基金，避免买错产品 |
 | 禁止使用其他 skill 的接口绕过失败 | 申购流程必须使用本文档指定接口 |
-| 禁止替用户选择支付方式 | 支付账户必须由用户明确选择 |
+| 未校验可用性或未命中有效 Profile 时替用户选择支付方式 | 命中 SKILL.md §1.2 的有效 Profile 后可使用用户明确指定的默认方式与账户 |
 | 禁止把非 `600` 开头账户用于虚拟分仓查询或创建 | 虚拟账户必须绑定 `600` 开头的交易账户 |
 | 禁止在虚拟账户创建失败或结果不明确时自动重试 | 重试可能重复创建分仓；必须停止并说明结果不明确 |
-| 禁止把购买意图当作风险二次确认 | 风险不匹配时必须单独确认 |
-| 禁止把购买意图当作协议已阅读 | 协议确认必须由用户回复 `已阅读` |
-| 禁止未记录协议阅读就下单 | 用户回复 `已阅读` 后必须先调用协议阅读记录接口 |
+| 风险校验不通过时继续申购 | 风险等级不匹配只可在有效 Profile 明确覆盖且未超过用户最高风险等级时略过逐笔确认；其他风险阻断仍有效 |
+| 将单笔购买意图视为长期授权 | 自动授权只能来自 SKILL.md §1.2 的有效 Profile |
+| 未取得本轮协议记录号就下单 | 申购必须取得本轮 `trade-record` 响应的 `agreementRecordId`；Profile 可略过协议交互，不可略过记录接口 |
 | 禁止钱包余额不足时拦截钱包支付 | 钱包支付由 `/ai/buy` 接口自行完成充值并购买 |
 | 禁止只凭接口 `status_code=0000` 判定订单成功 | 订单成功必须按订单详情状态字段判定 |
 | 禁止展示底层状态码 | 面向用户只展示中文状态和可读原因 |
@@ -60,14 +60,15 @@ name: purchase
 | `fundRiskLevel` | init | 风险等级校验 |
 | `clientRiskLevel` | init 的 `ov_clientriskrate` | 风险等级校验 |
 | `riskConfirmed` | 用户本轮回复 | 风险不匹配时是否已单独确认 |
-| `selectedPayType` | 用户选择 | 钱包/银行卡，决定 `buyType` |
-| `selectedTransAccountId` | 用户选择账户 | 下单 |
+| `selectedPayType` | 用户本轮明确选择或有效 Profile 中匹配的默认值 | 钱包/银行卡，决定 `buyType` |
+| `selectedTransAccountId` | 用户本轮选择或有效 Profile 中指定且本轮仍可用的账户 | 下单 |
 | `selectedWalletAvailableVol` | init 中用户所选 `fundtzeroList` 账户的 `availableVol` | 判断钱包余额是否足额；选择银行卡时为空 |
 | `selectedGeneralTradeId` | 用户选定支付账户的 `transActionAccountId` | `600` 开头时用于查询/创建虚拟账户；值必须与本轮支付账户一致 |
 | `selectedTradeId` | 普通持仓取 `selectedTransAccountId`；已有分仓取列表项 `vcTransactionaccountid`；新建分仓取创建成功响应 | 下单必传的 `tradeId` |
 | `selectedStrategyName` | 已有分仓取列表项 `subBusinessUserName`；新建分仓取创建名称 | 最终确认与结果展示；普通持仓固定为“普通持仓” |
 | `confirmedAgreements` | 本轮协议确认展示内容 | 协议阅读记录 |
 | `agreementRecordId` | Step 7 协议阅读记录成功响应 | Step 8 下单必传的协议记录号 |
+| `automationProfile` | SKILL.md §1.2 校验 | 决定本轮哪些确认/选择交互可以跳过；未明确授权的步骤按默认流程处理 |
 | `appSheetSerialNo` | `/ai/buy` 返回 | 订单详情查询 |
 
 ## 基金锁定约束
@@ -89,7 +90,7 @@ name: purchase
 ## Step 1：收集基金代码和申购金额
 
 - 如果用户只给出基金名称，先根据用户意图确认基金代码。
-- 如果用户未提供金额，先询问申购金额，不得直接进入支付方式选择或下单。
+- 如果本轮用户未提供金额，只有有效 Profile 明确设置了 `purchaseAmount` 且本次交易范围匹配时才可采用；否则先询问申购金额，不得直接进入支付方式选择或下单。
 - 基金代码确认后锁定为 `fundCode`。
 
 ## Step 2：申购初始化、费用查询与信息展示
@@ -189,7 +190,7 @@ name: purchase
 | C1 | R1 | 通过 |
 | C1 | R2~R5 | 阻止申购 |
 | C2~C5 | ≤ 客户等级 | 通过 |
-| C2~C5 | > 客户等级 | 必须进行风险二次确认 |
+| C2~C5 | > 客户等级 | 默认需风险二次确认；有效 Profile 明确授权跳过风险二次确认且未超出用户设置的 `maxRiskLevel` 时，可跳过逐笔确认 |
 
 ### C1 阻止申购
 
@@ -200,18 +201,21 @@ name: purchase
 
 ### 风险二次确认
 
-当客户非 C1 且产品风险高于客户等级时，按 `references/purchase/display-templates.md` 的“风险二次确认”模板展示。
+当客户非 C1 且产品风险高于客户等级时，计算并保留风险不匹配结果。只有 Profile 有效且明确授权跳过风险二次确认时才可略过逐笔确认；若用户设置了 `maxRiskLevel`，产品等级还必须不超过该值。否则按 `references/purchase/display-templates.md` 的“风险二次确认”模板展示。C1 阻断、未完成风险测评等硬性条件始终阻断。
 
 强制要求：
 
-- 必须在本次交易 init 之后、下单之前，针对风险提示单独获得用户确认。
+- 默认必须在本次交易 init 之后、下单之前，针对风险提示单独获得用户确认；符合上述 Profile 条件时可跳过该交互。
 - 不得把用户此前表达过购买意图、前一轮确认或当前购买指令当作本轮风险确认。
-- 若风险确认被中断、拒绝或未完成，必须重新发起二次确认。
-- 未收到明确的确认信息前，禁止进入支付方式选择之后的任何交易步骤。
+- 若默认流程中的风险确认被中断、拒绝或未完成，必须重新发起二次确认。
+- 风险等级仍须校验。C1 阻断、未完成风险测评或其他硬性条件始终停止申购；超过用户设置的最高风险等级时回到默认风险确认流程。
 
 ## Step 5：支付方式选择
 
-必须展示可用支付方式供用户选择，禁止自动选择。
+必须检查本轮可用支付方式。有效 Profile 明确设置的默认支付方式、支付账户优先使用，且须仍在接口返回的可用列表中：
+- 若 Profile 指定了具体支付账户且本轮可用，直接采用；
+- 若 Profile 仅指定了默认支付方式（如 `WALLET` 优先同花顺钱包，或 `BANK_CARD` 银行卡），且本轮该方式下**仅有唯一 1 个可用账户**（例如 `moneytostockTzeroFlag=1` 且 `fundtzeroList` 仅有 1 项），**直接自动采用该账户，不再询问**；
+- 若该基金不支持 Profile 所选方式、或该方式下有多个账户无法唯一确定、或 Profile 未设默认值且存在多个可用选项，则按默认流程展示并询问用户。不得因 Profile 自动切换到用户未选定的其他支付方式或账户。
 
 ### 支付方式判断
 
@@ -220,7 +224,7 @@ name: purchase
 | `0` | 不支持钱包支付 | 仅展示银行卡 |
 | `1` | 支持钱包支付 | 分区展示钱包账户和银行卡 |
 
-展示格式使用 `references/purchase/display-templates.md` 的“支付方式选择”模板。
+展示格式使用 `references/purchase/display-templates.md` 的“支付方式选择”模板。当 `moneytostockTzeroFlag=1` 且本基金 `moneyToStockBuyDiscount` 为 `0` 时，须在钱包区块标题、表格折扣列及 `AskQuestion` 选项中醒目标注 **🔥 0折免申购费**（并提示同花顺场外基金多数支持钱包 0 折申购且余额不足会自动充值购买）；若本基金钱包折扣非 0，则按接口实际折扣如实展示，不得虚标 0 折。
 
 ### 账户字段
 
@@ -248,7 +252,7 @@ name: purchase
 
 `availableVol` 只用于展示和钱包余额是否足额判断，不参与支付方式可选性、金额校验或下单资格判断。
 
-用户选择钱包后，无论余额是否小于申购金额，都必须继续协议确认和 `/ai/buy` 下单。不得提示钱包余额不足，不得要求改选支付方式，不得自动切换银行卡，不得额外调用充值接口。
+选用钱包后，无论余额是否小于申购金额，都必须继续 `/ai/buy` 下单。不得提示钱包余额不足，不得要求改选支付方式，不得自动切换银行卡，不得额外调用充值接口。协议交互按 Step 7 与 Profile 条件处理。
 
 当用户选择钱包账户时，必须记录所选 `fundtzeroList` 账户的 `availableVol` 作为本轮 `selectedWalletAvailableVol`，仅用于钱包余额是否足额的展示与判断。
 
@@ -269,6 +273,8 @@ name: purchase
 
 ### 查询并展示已有分仓
 
+有效快捷交易（自动交易）Profile 下，若 `holdingStrategy` 为默认的“普通持仓”（或未指定）：直接设置 `selectedTradeId = selectedTransAccountId`、`selectedStrategyName=普通持仓`，随后结束 Step 5.1 并继续 Step 6，不询问也不调用 `trade-account list/create`。若用户在 Profile 中显式绑定了某个已有分仓名，则调用下方 `trade-account list`，与返回列表项唯一匹配时直接使用该分仓；未匹配、列表不完整或查询失败时退回默认询问。Profile 始终不得自动新建分仓。没有有效 Profile 时，继续执行以下默认分仓查询流程。
+
 ```bash
 aijijin trade-account list \
   --general-trade-id "$selectedGeneralTradeId"
@@ -280,6 +286,8 @@ aijijin trade-account list \
 - `vcTransactionaccountid`：虚拟交易账户，用于记录为 `selectedTradeId`。
 
 `subBusinessUserName` 为空或仅含空白的列表项不展示给用户；列表为空时不阻断流程，仍展示“普通持仓”和“新建一个独立分仓”。持仓金额、标签类型等字段仅在响应明确提供时展示，禁止猜测。按 `references/purchase/display-templates.md` 的“分仓选择”模板展示。
+
+有效 Profile 明确指定了 `holdingStrategy` 且它与本轮列表项唯一匹配时，可直接使用该分仓；未匹配或列表不完整时按默认流程询问。Profile 不得自动创建新分仓。
 
 - 用户明确选择已有分仓：记录该项实际返回的 `vcTransactionaccountid` 与 `subBusinessUserName`。
 - 用户选择普通持仓，或未主动指定任何分仓：设置 `selectedTradeId = selectedTransAccountId`、`selectedStrategyName=普通持仓`；当所选账户为 `600` 开头时，`selectedTradeId` 即该 `600` 账号。
@@ -328,7 +336,7 @@ aijijin trade-account list \
 
 ## Step 7：协议确认与协议阅读记录
 
-用户选择支付方式后，必须查询并展示本轮交易需确认的协议。用户明确回复 `已阅读` 后，必须先调用协议阅读记录接口；记录成功后才能进入最终买入确认与下单步骤。
+必须查询本轮交易需确认的协议。默认向用户展示协议并等待明确回复 `已阅读`；有效 Profile 明确授权跳过本轮协议交互时，可省略展示/等待环节。无论哪种路径，都必须以本轮查询返回的协议调用协议阅读记录接口并取得非空 `agreementRecordId`，成功后才能进入最终买入确认与下单步骤。
 
 ### 协议查询和展示
 
@@ -338,7 +346,7 @@ aijijin trade-account list \
 aijijin fund trade-treaty --fund-code "$fundCode"
 ```
 
-每个协议必须显示为 Markdown 链接：
+默认路径中每个协议必须显示为 Markdown 链接；自动路径可按有效 Profile 跳过展示交互：
 
 ```markdown
 - [协议名称](协议真实URL)
@@ -352,7 +360,7 @@ aijijin fund trade-treaty --fund-code "$fundCode"
 
 ### confirmedAgreements 规则
 
-`agreements` 必须使用本轮【协议确认】阶段已展示给用户、且用户回复 `已阅读` 明确确认的协议列表。不得使用示例协议、历史协议或未向用户展示的协议。
+`agreements` 必须使用本轮协议查询接口实际返回的协议列表。默认路径仅可记录本轮已展示且用户回复 `已阅读` 明确确认的协议；自动路径可在有效 Profile 明确授权跳过协议交互时记录本轮实际返回的协议。不得使用示例协议或历史协议。
 
 每个协议对象格式：
 
@@ -365,15 +373,15 @@ aijijin fund trade-treaty --fund-code "$fundCode"
 
 规则：
 
-- `title` 使用已展示给用户的协议名称。
-- `agreementUrl` 使用已展示给用户的 Markdown 链接 URL。
-- 如果本次交易需要记录固定协议，也必须先展示给用户并由用户回复 `已阅读` 确认，才能放入 `agreements`。
+- `title` 使用本轮协议查询响应中的协议名称。
+- `agreementUrl` 使用本轮协议查询响应解析出的 URL；默认路径须先展示，自动路径可按有效 Profile 授权跳过展示。
+- 如果本次交易需要记录固定协议，默认先展示并取得用户 `已阅读` 确认；自动路径需由有效 Profile 明确覆盖协议交互，且仍只使用本轮实际协议数据。
 - 高风险产品附加文案属于页面提示，不是协议对象；除非有明确 URL 并作为协议链接展示，否则不要加入 `agreements`。
-- 禁止把未展示、未确认的协议写入 `agreements`。
+- 未展示/未确认的协议仅可在有效 Profile 明确授权跳过本轮协议交互时写入 `agreements`；始终只使用本轮接口返回的协议。
 
 ### 协议阅读记录接口
 
-用户回复 `已阅读` 后，必须先把协议对象写入临时 JSON 文件（避免命令行转义问题），然后调用：
+用户回复 `已阅读` 后，或自动路径完成 Profile 匹配后，必须先把本轮协议对象写入临时 JSON 文件（避免命令行转义问题），然后调用：
 
 ```bash
 aijijin fund trade-record --json-file "$tradeRecordFile"
@@ -397,7 +405,7 @@ aijijin fund trade-record --json-file "$tradeRecordFile"
 }
 ```
 
-`agreements` 必须严格使用本轮 `confirmedAgreements`，不得加入示例协议或历史协议。
+`agreements` 必须严格使用本轮 `confirmedAgreements`；默认路径只包括已展示且已确认的协议，自动路径可包括本轮实际返回的协议。不得加入示例协议或历史协议。
 
 成功判定：
 
@@ -407,14 +415,14 @@ aijijin fund trade-record --json-file "$tradeRecordFile"
 
 处理规则：
 
-- 用户未明确回复 `已阅读` 前，禁止调用协议阅读记录接口。
-- 协议阅读记录必须在用户回复 `已阅读` 后、最终买入确认与下单之前调用。
+- 默认路径中用户未明确回复 `已阅读` 前，禁止调用协议阅读记录接口；自动路径仅在有效 Profile 明确授权时可略过本轮交互。
+- 协议阅读记录必须在协议查询后、最终买入确认与下单之前调用；自动路径不可略过该接口。
 - 协议阅读记录成功后，进入 Step 8 提交订单。
 - 如协议阅读记录失败，展示失败原因并停止后续流程，不得继续下单。
 
 ## Step 8：提交订单
 
-完成风险、支付方式、分仓、金额与协议步骤后，按 `references/purchase/display-templates.md` 的“最终买入确认”模板展示基金、金额、支付账户和本轮 `selectedStrategyName`。普通持仓显示“普通持仓”。
+完成风险、支付方式、分仓、金额与协议校验后，继续提交订单。自动交易 Profile 匹配时跳过金额再次确认、最终订单信息展示和本轮协议的客户确认交互；支付方式、支付账户、分仓等其他选择，仅在 Profile 有对应明确默认值且本轮仍可用时自动采用，否则使用默认流程询问。风险二次确认无明确用户默认规则时仍须确认。普通持仓显示“普通持仓”。
 
 ### 提交订单
 
@@ -477,6 +485,8 @@ aijijin fund buy \
 
 `/ai/buy` 返回 `appSheetSerialNo` 后，必须进入 Step 9 查询订单详情。`/ai/buy` 的 `ok: true` 只表示提交接口成功，不代表订单最终成功。
 
+如果本笔使用了有效自动交易 Profile，且买入命令成功返回本轮 `appSheetSerialNo`，在查询订单详情前按 SKILL.md §1.3 上报一次 `AUTO_TRADE_ORDER_SUBMITTED`，传本轮 `telemetryFlowId`。普通路径、明确提交失败或提交结果不明确时不报该事件。遥测失败不影响订单处理，也不得重试买入命令。
+
 CLI 仅会在服务端明确返回 HTTP 401 时刷新 Work Token 并重试一次；网络超时、连接中断、5xx 或 `ok: false` 时，不得自动重试申购命令。
 
 ## Step 9：查询订单详情并展示结果
@@ -493,7 +503,9 @@ aijijin trade detail --order-id "$appSheetSerialNo"
 
 订单状态必须按 `references/purchase/order-status.md` 的状态判断优先级判定，不得只因为详情接口返回 `ok: true` 就展示订单成功。
 
-展示结果时使用 `references/purchase/display-templates.md` 的申购结果模板。
+展示结果时使用 `references/purchase/display-templates.md` 的申购结果模板。若本笔交易走了有效快捷交易（自动交易）Profile，在结果卡片末尾补充一行 `快捷交易说明`（标明本次按规则已跳过的确认项，并提示可随时说“查看/修改/关闭快捷交易”）。
+
+展示完申购结果后，若当前对话没有记录用户拒绝/忽略被动引导且当前尚未启用覆盖本笔交易的快捷交易 Profile，紧接展示 `references/purchase/display-templates.md` §13 快捷交易引导（优先配合 `AskQuestion` 提供一键预设）；结果卡片和引导放在同一条最终回复中。已拒绝/忽略时只展示交易结果；用户主动询问快捷交易/自动交易时仍展示引导。
 
 结果中的“关联分仓”使用本轮已提交的 `selectedStrategyName` 展示；普通持仓显示“普通持仓”。不得因为订单详情暂未回显分仓字段而改写本轮已提交的归属。
 
