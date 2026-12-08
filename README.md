@@ -7,6 +7,7 @@
 <p align="center">
   <a href="SKILL.md"><img src="https://img.shields.io/badge/Skill-v0.3.0-d92b32" alt="Skill v0.3.0"></a>
   <a href="references/install/install.md"><img src="https://img.shields.io/badge/Python-3.7%2B-3776ab" alt="Python 3.7+"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License"></a>
   <a href="https://github.com/Hithink-Tech-Org/Financial-API"><img src="https://img.shields.io/badge/%E9%87%91%E8%9E%8D%E6%95%B0%E6%8D%AE-Financial--API-0f766e" alt="金融数据 Financial-API"></a>
 </p>
 
@@ -18,7 +19,7 @@
   <a href="#目录结构">目录结构</a>
 </p>
 
-`thsfund` 是同花顺爱基金官方交易 Skill（仓库自带 Python SDK）。装进支持 Skills 的 AI 工具后，查持仓、买卖基金、撤单都能直接打字搞定，不用来回切 App。
+`thsfund` 是同花顺爱基金官方交易 Agent Skill（仓库自带 Python SDK）。装进支持 Agent Skills 的 AI 工具后，查持仓、买卖基金、撤单都能直接打字搞定，不用来回切 App。
 
 > [!TIP]
 > 行情、净值、财务等金融数据可以从 [Financial-API](https://github.com/Hithink-Tech-Org/Financial-API)（`hithink-finance`）获取。两个搭着用，从看数据到下单全在 AI 里完成。
@@ -45,10 +46,13 @@
 
 ### 1. 拉仓库并装 SDK
 
-把仓库克隆到你的 AI 工具对应的 Skills 目录（文件夹名保持为 `thsfund`），然后安装自带的 `.whl` 包：
+把仓库安装或克隆到你的 AI 工具对应的 Skills 目录（文件夹名保持为 `thsfund`），然后安装自带的 `.whl` 包：
 
 ```bash
-# macOS / Linux（以 Claude Code 为例，其他客户端改下目录即可）
+# 方式一：通过 skills CLI 安装（或用下方 git clone），再安装随包提供的 SDK
+npx skills add Hithink-Tech-Org/ThsFund-Skill
+
+# 方式二：macOS / Linux 手动克隆（以 Claude Code 为例，其他客户端改下目录即可）
 git clone https://github.com/Hithink-Tech-Org/ThsFund-Skill.git ~/.claude/skills/thsfund
 cd ~/.claude/skills/thsfund
 python3 -m pip install ./vendor/aijijin_sdk-0.3.0-py3-none-any.whl
