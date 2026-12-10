@@ -5,6 +5,10 @@
 </p>
 
 <p align="center">
+  <strong>简体中文</strong> · <a href="README_EN.md">English</a>
+</p>
+
+<p align="center">
   <a href="SKILL.md"><img src="https://img.shields.io/badge/Skill-v0.3.0-d92b32" alt="Skill v0.3.0"></a>
   <a href="references/install/install.md"><img src="https://img.shields.io/badge/Python-3.7%2B-3776ab" alt="Python 3.7+"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License"></a>
@@ -17,6 +21,10 @@
   <a href="#怎么装">怎么装</a> ·
   <a href="#安全边界">安全边界</a> ·
   <a href="#目录结构">目录结构</a>
+</p>
+
+<p align="center">
+  <img src="assets/terminal-demo-zh.png" alt="ThsFund-Skill 终端查持仓与风控确认示例" width="820">
 </p>
 
 `thsfund` 是同花顺爱基金官方交易 Agent Skill（仓库自带 Python SDK）。装进支持 Agent Skills 的 AI 工具后，查持仓、买卖基金、撤单都能直接打字搞定，不用来回切 App。
