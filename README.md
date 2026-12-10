@@ -17,14 +17,14 @@
 
 <p align="center">
   <a href="#用起来什么体验">体验</a> ·
-  <a href="#直接说人话就能用">对话示例</a> ·
+  <a href="#实战案例拿来就能直接用">实战案例</a> ·
   <a href="#怎么装">怎么装</a> ·
   <a href="#安全边界">安全边界</a> ·
   <a href="#目录结构">目录结构</a>
 </p>
 
 <p align="center">
-  <img src="assets/terminal-demo-zh.png" alt="ThsFund-Skill 终端查持仓与风控确认示例" width="820">
+  <img src="assets/demo-zh.gif" alt="ThsFund-Skill 终端查持仓、赎回费提醒与人工二次确认演示" width="840">
 </p>
 
 `thsfund` 是同花顺爱基金官方交易 Agent Skill（仓库自带 Python SDK）。装进支持 Agent Skills 的 AI 工具后，查持仓、买卖基金、撤单都能直接打字搞定，不用来回切 App。
@@ -37,6 +37,16 @@
 - **带着真实持仓聊调仓**：不用再截屏或抄份额，让 AI 直接读你的持仓和今日盈亏，算完仓位顺手就能下。
 - **走钱包 0 折省手续费**：一句 `用同花顺钱包买 500 块 016452` 直接下单，多数场外基金走钱包享 **0 折免手续费**。
 - **支持快捷与自动下单（v0.3.0）**：默认每笔都要你确认；说一句 `开启快捷交易` 定好付款方式、单笔上限和有效期后，平时下单一步直达，也能接你自己的定时任务或策略到点自动买。
+
+## 实战案例（拿来就能直接用）
+
+不知道装完怎么用？直接点开下面 3 个真实可用的场景，把提示词复制给 AI 就行（新手建议从第 1 个只读体检开始）：
+
+| 实战案例 | 适合谁 | 一句话看懂 |
+| :--- | :--- | :--- |
+| **[买了一堆基，其实全买重了？1 分钟给持仓做个“体检”](examples/01-portfolio-health-check.md)** | 新手 / 所有基民（只读不下单） | 拉取真实持仓 + 穿透底层行业权重，一眼查出隐形重仓与板块超配 |
+| **[调仓别再白交 1.5% 冤枉钱：无痛换基避坑指南](examples/02-avoid-redemption-fee.md)** | 普通基民 / 爱调仓的人 | 调仓前自动核对 `<7天` 1.5% 赎回费门槛，换入新基优先走同花顺钱包 0 折 |
+| **[戒掉收盘前手痒追涨杀跌：用 AI 定一套“冷血定投”纪律](examples/03-disciplined-dip-buying.md)** | 进阶基民 / 震荡市焦虑党 | 收盘前结合行情信号按写死的上限出建议，人工确认后执行 |
 
 ## 直接说人话就能用
 
@@ -100,5 +110,6 @@ aijijin --version   # 输出 0.3.0 即成功，旧版升级加 --force-reinstall
 | :--- | :--- |
 | [SKILL.md](SKILL.md) | Skill 入口与全局规则 |
 | [references/](references/) | [持仓](references/overview/overview.md) · [申购](references/purchase/purchase.md) · [赎回](references/redeem/redeem.md) · [交易查询](references/trade-query/trade-query.md) · [撤单](references/trade-revoke/trade-revoke.md) · [安装](references/install/install.md) · [升级](references/update/update.md) |
+| [examples/](examples/) | 3 套拿来即用的基民实战案例（持仓体检 · 避开7天赎回费 · 纪律定投） |
 | [scripts/](scripts/) | 版本更新校验与升级脚本 |
 | [vendor/](vendor/) | 随包提供的 `aijijin-sdk` 安装包 |
