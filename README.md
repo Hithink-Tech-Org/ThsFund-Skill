@@ -1,7 +1,7 @@
 <h1 align="center">同花顺爱基金 Skill (<code>thsfund</code>)</h1>
 
 <p align="center">
-  <strong>别只让 AI 帮你分析基金了，现在可以直接让它查持仓、下单、跑定投。</strong>
+  <strong>别只让 AI 帮你分析基金了：直连爱基金查真实持仓、避开 7 天 1.5% 赎回费，走同花顺钱包享大部分场外基金 0 折免申购费。</strong>
 </p>
 
 <p align="center">
@@ -12,6 +12,7 @@
   <a href="SKILL.md"><img src="https://img.shields.io/badge/Skill-v0.3.0-d92b32" alt="Skill v0.3.0"></a>
   <a href="references/install/install.md"><img src="https://img.shields.io/badge/Python-3.7%2B-3776ab" alt="Python 3.7+"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License"></a>
+  <a href="#用起来什么体验"><img src="https://img.shields.io/badge/%E9%92%B1%E5%8C%85%E7%94%B3%E8%B4%AD-%E5%A4%A7%E9%83%A8%E5%88%86%E5%9F%BA%E9%87%910%E6%8A%98-e11d48" alt="钱包申购大部分基金0折"></a>
   <a href="https://github.com/Hithink-Tech-Org/Financial-API"><img src="https://img.shields.io/badge/%E9%87%91%E8%9E%8D%E6%95%B0%E6%8D%AE-Financial--API-0f766e" alt="金融数据 Financial-API"></a>
 </p>
 
@@ -27,7 +28,7 @@
   <img src="assets/demo-zh.gif" alt="ThsFund-Skill 终端查持仓、赎回费提醒与人工二次确认演示" width="840">
 </p>
 
-`thsfund` 是同花顺爱基金官方交易 Agent Skill（仓库自带 Python SDK）。装进支持 Agent Skills 的 AI 工具后，查持仓、买卖基金、撤单都能直接打字搞定，不用来回切 App。
+`thsfund` 是同花顺爱基金官方交易 Agent Skill（仓库自带 Python SDK）。装进支持 Agent Skills 的 AI 工具后，查持仓、避开 7 天 1.5% 赎回费、买卖基金和撤单都能直接打字搞定；通过**同花顺钱包申购大部分场外基金享 0 折免申购费**（对比普通渠道常规 1 折，长期定投省下真金白银），不用来回切 App。
 
 > [!NOTE]
 > **担心让 AI 动真钱？完全可以只用「纯只读模式」**：默认全程只读不下单——不确认交易也能 1 分钟做持仓重仓穿透体检、核查 `<7 天` 1.5% 惩罚性赎回费雷区。
