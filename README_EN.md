@@ -28,6 +28,14 @@
 > [!TIP]
 > Pair with [Hithink-Tech-Org/Financial-API](https://github.com/Hithink-Tech-Org/Financial-API) (`hithink-finance`) for live A-share/fund market data, NAVs, and financials — research and execute in one workflow.
 
+## Why Use It (3-Second Comparison)
+
+| Daily Workflow | Manual Mobile App Flow | AI + `ThsFund-Skill` |
+| :--- | :--- | :--- |
+| **Subscription Fee** | Typically 10% of standard fee (0.1x) | **0% subscription fee on most OTC funds via Tonghuashun Wallet** |
+| **<7-Day 1.5% Penalty** | Easy to miscount holding days and lose 1.5% | **Automatically checks holding days before redemption and flags fees** |
+| **Portfolio Overlap** | Manually cross-check quarterly reports | **1-minute read-only holdings overlap check with zero trading risk** |
+
 ## Key Capabilities
 
 - **Live Portfolio & Wallet Overview**: Query real-time holdings, total assets, daily P&L, and wallet balance directly inside your coding agent.
@@ -76,6 +84,15 @@ Also available for zero-code one-click install on **WorkBuddy** (search `同花�
 | [references/](references/) | Workflows for holdings, purchase, redeem, trade query, revoke, install, and update |
 | [scripts/](scripts/) | Version verification and update scripts |
 | [vendor/](vendor/) | Bundled `aijijin-sdk` wheel package |
+
+## Star History
+
+<a href="https://www.star-history.com/#Hithink-Tech-Org/ThsFund-Skill&amp;Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Hithink-Tech-Org/ThsFund-Skill&amp;type=Date&amp;theme=dark">
+    <img src="https://api.star-history.com/svg?repos=Hithink-Tech-Org/ThsFund-Skill&amp;type=Date" alt="Star History Chart for Hithink-Tech-Org/ThsFund-Skill">
+  </picture>
+</a>
 
 ## License
 
