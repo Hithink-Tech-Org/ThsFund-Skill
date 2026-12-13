@@ -29,6 +29,9 @@
 
 `thsfund` 是同花顺爱基金官方交易 Agent Skill（仓库自带 Python SDK）。装进支持 Agent Skills 的 AI 工具后，查持仓、买卖基金、撤单都能直接打字搞定，不用来回切 App。
 
+> [!NOTE]
+> **担心让 AI 动真钱？完全可以只用「纯只读模式」**：默认全程只读不下单——不确认交易也能 1 分钟做持仓重仓穿透体检、核查 `<7 天` 1.5% 惩罚性赎回费雷区。
+
 > [!TIP]
 > 行情、净值、财务等金融数据可以从 [Financial-API](https://github.com/Hithink-Tech-Org/Financial-API)（`hithink-finance`）获取。两个搭着用，从看数据到下单全在 AI 里完成。
 
