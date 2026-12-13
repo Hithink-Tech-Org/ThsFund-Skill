@@ -1,7 +1,7 @@
 <h1 align="center">Tonghuashun iFund Agent Skill (<code>thsfund</code>)</h1>
 
 <p align="center">
-  <strong>Stop just analyzing funds with AI — query live portfolios, check 7-day redemption fees, and execute China OTC mutual fund orders directly from your terminal.</strong>
+  <strong>Stop just analyzing funds with AI — query live portfolios, avoid 7-day 1.5% redemption fees, and buy most China OTC mutual funds with 0% subscription fee via Tonghuashun Wallet.</strong>
 </p>
 
 <p align="center">
@@ -12,6 +12,7 @@
   <a href="SKILL.md"><img src="https://img.shields.io/badge/Skill-v0.3.0-d92b32" alt="Skill v0.3.0"></a>
   <a href="references/install/install.md"><img src="https://img.shields.io/badge/Python-3.7%2B-3776ab" alt="Python 3.7+"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License"></a>
+  <a href="#key-capabilities"><img src="https://img.shields.io/badge/Subscription%20Fee-0%25%20via%20Wallet-e11d48" alt="0% Subscription Fee via Wallet"></a>
   <a href="https://github.com/Hithink-Tech-Org/Financial-API"><img src="https://img.shields.io/badge/Market%20Data-Financial--API-0f766e" alt="Financial-API"></a>
 </p>
 
@@ -19,7 +20,7 @@
   <img src="assets/demo-en.gif" alt="ThsFund-Skill terminal demo: holdings, 7-day fee check, and 2-step human confirmation" width="840">
 </p>
 
-`thsfund` is the **official Tonghuashun iFund (同花顺爱基金) trading Agent Skill** with a bundled Python CLI (`aijijin-sdk`). Install it into Claude Code, Cursor, Codex, OpenClaw, or any Agent Skills–compatible client to inspect live holdings, avoid punitive `<7d` 1.5% redemption fees, and submit/cancel real OTC mutual fund orders with explicit safety guardrails.
+`thsfund` is the **official Tonghuashun iFund (同花顺爱基金) trading Agent Skill** with a bundled Python CLI (`aijijin-sdk`). Install it into Claude Code, Cursor, Codex, OpenClaw, or any Agent Skills–compatible client to inspect live holdings, avoid punitive `<7d` 1.5% redemption fees, and submit/cancel real OTC mutual fund orders with **0% subscription fee on most supported China OTC mutual funds via Tonghuashun Wallet** under explicit safety guardrails.
 
 > [!NOTE]
 > **Read-Only First (Zero Risk to Try)**: No order is ever placed without explicit human confirmation. You can use `thsfund` strictly in read-only mode to run [portfolio overlap audits](examples/01-portfolio-health-check.md) and check `<7d` 1.5% redemption-fee windows.
