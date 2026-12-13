@@ -21,6 +21,9 @@
 
 `thsfund` is the **official Tonghuashun iFund (同花顺爱基金) trading Agent Skill** with a bundled Python CLI (`aijijin-sdk`). Install it into Claude Code, Cursor, Codex, OpenClaw, or any Agent Skills–compatible client to inspect live holdings, avoid punitive `<7d` 1.5% redemption fees, and submit/cancel real OTC mutual fund orders with explicit safety guardrails.
 
+> [!NOTE]
+> **Read-Only First (Zero Risk to Try)**: No order is ever placed without explicit human confirmation. You can use `thsfund` strictly in read-only mode to run [portfolio overlap audits](examples/01-portfolio-health-check.md) and check `<7d` 1.5% redemption-fee windows.
+
 > [!TIP]
 > Pair with [Hithink-Tech-Org/Financial-API](https://github.com/Hithink-Tech-Org/Financial-API) (`hithink-finance`) for live A-share/fund market data, NAVs, and financials — research and execute in one workflow.
 
