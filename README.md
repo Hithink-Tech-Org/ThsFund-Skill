@@ -36,6 +36,14 @@
 > [!TIP]
 > 行情、净值、财务等金融数据可以从 [Financial-API](https://github.com/Hithink-Tech-Org/Financial-API)（`hithink-finance`）获取。两个搭着用，从看数据到下单全在 AI 里完成。
 
+## 3 秒看懂：和在手机 App 里手动买基有什么区别
+
+| 日常场景 | 传统手机 App 手动操作 | AI + `ThsFund-Skill` |
+| :--- | :--- | :--- |
+| **申购手续费** | 常规渠道大多 1 折，容易多花钱 | **走同花顺钱包，大部分场外基金享 0 折免申购费** |
+| **7 天 1.5% 赎回费** | 很容易忘算持有天数，手滑亏掉 1.5% | **卖出前自动核对每笔份额持有天数并标红预警** |
+| **多基重仓穿透** | 逐只翻季报对比前十大重仓，耗时费力 | **纯只读模式 1 分钟穿透持仓集中度，零资金风险** |
+
 ## 用起来什么体验
 
 - **带着真实持仓聊调仓**：不用再截屏或抄份额，让 AI 直接读你的持仓和今日盈亏，算完仓位顺手就能下。
@@ -117,3 +125,12 @@ aijijin --version   # 输出 0.3.0 即成功，旧版升级加 --force-reinstall
 | [examples/](examples/) | 3 套拿来即用的基民实战案例（持仓体检 · 避开7天赎回费 · 纪律定投） |
 | [scripts/](scripts/) | 版本更新校验与升级脚本 |
 | [vendor/](vendor/) | 随包提供的 `aijijin-sdk` 安装包 |
+
+## Star 趋势
+
+<a href="https://www.star-history.com/#Hithink-Tech-Org/ThsFund-Skill&amp;Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Hithink-Tech-Org/ThsFund-Skill&amp;type=Date&amp;theme=dark">
+    <img src="https://api.star-history.com/svg?repos=Hithink-Tech-Org/ThsFund-Skill&amp;type=Date" alt="Hithink-Tech-Org/ThsFund-Skill 的 GitHub Star 趋势">
+  </picture>
+</a>
