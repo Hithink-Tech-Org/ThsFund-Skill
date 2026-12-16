@@ -126,6 +126,10 @@ aijijin --version   # 输出 0.3.0 即成功，旧版升级加 --force-reinstall
 | [scripts/](scripts/) | 版本更新校验与升级脚本 |
 | [vendor/](vendor/) | 随包提供的 `aijijin-sdk` 安装包 |
 
+## 社区实战参考
+
+- [cp3hxc/daily-100-fund](https://github.com/cp3hxc/daily-100-fund)：基于 `ThsFund-Skill`（`aijijin CLI`）搭建的零依赖 Python 场外基金百元定投 Agent，默认只读演练，支持 8 卡公开实盘看板与 GitHub Actions 每日估值日报。
+
 ## Star 趋势
 
 <a href="https://www.star-history.com/#Hithink-Tech-Org/ThsFund-Skill&amp;Date">
