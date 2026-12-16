@@ -23,7 +23,7 @@
 `thsfund` is the **official Tonghuashun iFund (同花顺爱基金) trading Agent Skill** with a bundled Python CLI (`aijijin-sdk`). Install it into Claude Code, Cursor, Codex, OpenClaw, or any Agent Skills–compatible client to inspect live holdings, avoid punitive `<7d` 1.5% redemption fees, and submit/cancel real OTC mutual fund orders with **0% subscription fee on most supported China OTC mutual funds via Tonghuashun Wallet** under explicit safety guardrails.
 
 > [!NOTE]
-> **Read-Only First (Zero Risk to Try)**: No order is ever placed without explicit human confirmation. You can use `thsfund` strictly in read-only mode to run [portfolio overlap audits](examples/01-portfolio-health-check.md) and check `<7d` 1.5% redemption-fee windows.
+> **Read-Only First (Zero Risk to Try)**: No order is ever placed without explicit human confirmation. You can use `thsfund` strictly in read-only mode to run portfolio overlap audits and check `<7d` 1.5% redemption-fee windows.
 
 > [!TIP]
 > Pair with [Hithink-Tech-Org/Financial-API](https://github.com/Hithink-Tech-Org/Financial-API) (`hithink-finance`) for live A-share/fund market data, NAVs, and financials — research and execute in one workflow.
@@ -63,12 +63,6 @@ aijijin --version
 
 Also available for zero-code one-click install on **WorkBuddy** (search `同花顺` in Skills → `同花顺爱基金交易助手`, free).
 
-## Ready-to-Use Workflows (`examples/`)
-
-- **[1-Minute Portfolio Health Check (Read-Only)](examples/01-portfolio-health-check.md)** — Pull real iFund holdings and detect hidden sector/stock overlap across multiple funds.
-- **[Fee-Free Rebalancing Guide](examples/02-avoid-redemption-fee.md)** — Check `<7d` 1.5% redemption penalty lots via live `fee-rule` before redeeming, and route buys through 0-fee Tonghuashun Wallet.
-- **[Disciplined Dip-Buying & Take-Profit Workflow](examples/03-disciplined-dip-buying.md)** — Combine `Financial-API` market signals with hard per-trade caps and explicit human confirmation.
-
 ## Example Prompts
 
 - *"Show my iFund portfolio, wallet balance, and today's P&L."*
@@ -84,6 +78,10 @@ Also available for zero-code one-click install on **WorkBuddy** (search `同花�
 | [references/](references/) | Workflows for holdings, purchase, redeem, trade query, revoke, install, and update |
 | [scripts/](scripts/) | Version verification and update scripts |
 | [vendor/](vendor/) | Bundled `aijijin-sdk` wheel package |
+
+## Community Showcase
+
+- [cp3hxc/daily-100-fund](https://github.com/cp3hxc/daily-100-fund) ([Live Dashboard](https://cp3hxc.github.io/daily-100-fund/)): A community-built, zero-dependency Python reference implementation for daily 100-RMB OTC fund DCA powered by `ThsFund-Skill` (`aijijin CLI`), read-only dry-run by default with GitHub Actions daily reports.
 
 ## Star History
 
